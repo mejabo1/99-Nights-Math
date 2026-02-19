@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>99 Nights: Math Survival</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+      /* CRITICAL CSS FALLBACK
+         Fixes layout issues on school devices where Tailwind CDN is blocked.
+      */
+      :root {
+        --bg-gray-900: #111827;
+        --bg-gray-800: #1f2937;
+        --bg-gray-700: #374151;
+        --text-white: #f3f4f6;
+        --text-gray-400: #9ca3af;
+      }
+      body {
+        font-family: sans-serif;
+        background-color: var(--bg-gray-900);
+        color: var(--text-white);
+        margin: 0;
+        overflow: hidden;
+      }
+      #root { width: 100%; height: 100vh; }
+      
+      /* Layout & Flexbox */
+      .flex { display: flex; }
+      .flex-col { flex-direction: column; }
+      .flex-row { flex-direction: row; }
+      .flex-1 { flex: 1; }
+      .items-center { align-items: center; }
+      .justify-center { justify-content: center; }
+      .justify-between { justify-content: space-between; }
+      .gap-1 { gap: 0.25rem; }
+      .gap-2 { gap: 0.5rem; }
+      .gap-4 { gap: 1rem; }
+      .gap-6 { gap: 1.5rem; }
+      
+      /* Positioning & Sizing */
+      .relative { position: relative; }
+      .absolute { position: absolute; }
+      .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+      .w-full { width: 100%; }
+      .h-full { height: 100%; }
+      .min-h-screen { min-height: 100vh; }
+      .max-w-md { max-width: 28rem; }
+      .mx-auto { margin-left: auto; margin-right: auto; }
+      
+      /* Spacing */
+      .p-2 { padding: 0.5rem; }
+      .p-3 { padding: 0.75rem; }
+      .p-4 { padding: 1rem; }
+      .p-6 { padding: 1.5rem; }
+      .m-4 { margin: 1rem; }
+      .mb-2 { margin-bottom: 0.5rem; }
+      .mb-4 { margin-bottom: 1rem; }
+      .mt-4 { margin-top: 1rem; }
+      
+      /* Appearance */
+      .bg-gray-900 { background-color: var(--bg-gray-900); }
+      .bg-gray-800 { background-color: var(--bg-gray-800); }
+      .bg-gray-700 { background-color: var(--bg-gray-700); }
+      .rounded-lg { border-radius: 0.5rem; }
+      .rounded-xl { border-radius: 0.75rem; }
+      .border { border-width: 1px; border-style: solid; }
+      .border-gray-700 { border-color: var(--bg-gray-700); }
+      .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+      
+      /* Grid */
+      .grid { display: grid; }
+      .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .col-span-2 { grid-column: span 2 / span 2; }
+      
+      /* Typography */
+      .text-center { text-align: center; }
+      .font-bold { font-weight: 700; }
+      .uppercase { text-transform: uppercase; }
+      .text-xs { font-size: 0.75rem; }
+      .text-sm { font-size: 0.875rem; }
+      .text-xl { font-size: 1.25rem; }
+      .text-2xl { font-size: 1.5rem; }
+      .font-mono { font-family: 'Roboto Mono', monospace; }
+      
+      /* Visibility */
+      .hidden { display: none; }
+      
+      /* Colors (Fallback approximations) */
+      .text-red-500 { color: #ef4444; }
+      .text-green-500 { color: #22c55e; }
+      .text-blue-500 { color: #3b82f6; }
+      .text-orange-500 { color: #f97316; }
+      .text-yellow-500 { color: #eab308; }
+      
+      /* Responsive */
+      @media (min-width: 768px) {
+        .md\:flex-row { flex-direction: row; }
+        .md\:p-6 { padding: 1.5rem; }
+      }
+      
+      /* Animation Fallback (Simplify animations if CSS absent) */
+      .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    </style>
+    <style>
+      body {
+        font-family: sans-serif;
+        background-color: #1a1a1a;
+        color: #e5e5e5;
+        overflow: hidden; /* Prevent scrolling on mobile game */
+      }
+      .mono-font {
+        font-family: 'Roboto Mono', monospace;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.574.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
